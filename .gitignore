@@ -1,0 +1,8 @@
+node_modules/
+dist/
+screenshot-google.png
+logo.html
+tile.html
+logo-shot.js
+*.log
+extensions/
