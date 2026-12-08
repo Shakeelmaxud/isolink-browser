@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IsoLink Browser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand"><img src="logo.svg" class="brand-logo" alt="">IsoLink</div>
+      <div class="side-label">Containers</div>
+      <div id="containers"></div>
+      <button id="addContainerBtn" class="side-btn primary-ghost">+ New Container</button>
+      <div class="side-spacer"></div>
+      <button id="settingsBtn" class="side-btn">&#9881; Settings</button>
+    </aside>
+
+    <main id="main">
+      <div id="tabbar"></div>
+      <div id="toolbar">
+        <button id="backBtn" title="Back">&#8592;</button>
+        <button id="fwdBtn" title="Forward">&#8594;</button>
+        <button id="reloadBtn" title="Reload">&#8635;</button>
+        <button id="homeBtn" title="Start page">&#8962;</button>
+        <input id="urlbar" type="text" placeholder="Search or type a URL">
+        <button id="newTabBtn" title="New tab (Ctrl+T)">+</button>
+      </div>
+      <div id="views"></div>
+
+      <!-- Settings view -->
+      <div id="settingsView" class="hidden">
+        <div class="settings-nav">
+          <div class="settings-title">Settings</div>
+          <button class="snav active" data-panel="links">Account Linking</button>
+          <button class="snav" data-panel="extensions">Extensions</button>
+          <button class="snav" data-panel="vpn">VPN Profiles</button>
+          <button class="snav" data-panel="about">About</button>
+          <div class="side-spacer"></div>
+          <button id="settingsClose" class="snav">&#8592; Back to browser</button>
+        </div>
+        <div class="settings-content">
+          <section id="panel-links" class="spanel">
+            <h2>Account Linking</h2>
+            <div id="linkRows"></div>
+            <div class="panel-actions"><button id="linksSave" class="primary">Save changes</button></div>
+          </section>
+          <section id="panel-extensions" class="spanel hidden">
+            <h2>Extensions</h2>
+            <label class="fld">Scope <select id="extScope"></select></label>
+            <div class="panel-actions left"><button id="extAdd" class="primary">Add extension folder…</button></div>
+            <div id="extList"></div>
+          </section>
+          <section id="panel-vpn" class="spanel hidden">
+            <h2>VPN Profiles</h2>
+            <div class="panel-actions left"><button id="vpnImport" class="primary">Import VPN file…</button></div>
+            <div id="vpnList"></div>
+          </section>
+          <section id="panel-about" class="spanel hidden">
+            <h2>About</h2>
+            <div class="about-card">
+              <img src="logo.svg" class="about-logo" alt="">
+              <div class="about-name">IsoLink Browser</div>
+              <div class="about-ver">Version 0.1.0</div>
+              <p class="about-desc">A desktop browser for running many accounts of the same site at the same time. Every container is a fully isolated session with its own cookies, cache and logins.</p>
+              <div class="credits">
+                <div class="credits-title">Credits</div>
+                <div class="credit-row"><span>Created by</span><b>Shakeel Ahmad</b></div>
+                <div class="credit-row"><span>Phone</span><b>0304 206 5007</b></div>
+                <div class="credit-row"><span>Facebook</span><b>Zoraiz Shakeel</b></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Container modal -->
+  <div id="containerModal" class="modal hidden">
+    <div class="modal-card wide">
+      <h3 id="containerModalTitle">New Container</h3>
+      <label>Name <input id="containerName" type="text" placeholder="e.g. WhatsApp 2, Shop, Client A"></label>
+      <label>Color <input id="containerColor" type="color" value="#e17055"></label>
+      <div class="section-title">Proxy / VPN — this container</div>
+      <label>Proxy type
+        <select id="proxyType">
+          <option value="">None (direct)</option>
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+          <option value="socks5">SOCKS5</option>
+        </select>
+      </label>
+      <label>Proxy host <input id="proxyHost" type="text" placeholder="127.0.0.1"></label>
+      <label>Proxy port <input id="proxyPort" type="text" placeholder="1080"></label>
+      <label>Proxy username <input id="proxyUser" type="text" placeholder="(optional)"></label>
+      <label>Proxy password <input id="proxyPass" type="password" placeholder="(optional)"></label>
+      <label>VPN profile
+        <select id="containerVpn"><option value="">None</option></select>
+      </label>
+      <div class="modal-actions">
+        <button id="containerCancel">Cancel</button>
+        <button id="containerSave" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
